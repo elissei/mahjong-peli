@@ -1,7 +1,11 @@
 # Mahjong Solitaire
 
-Suomenkielinen yhden pelaajan Mahjong: kolme lautaa, vaalea ja tumma teema, ajastin, pelin jatkaminen ja tasokohtaiset ennätykset. Pelitiedot tallentuvat vain omalle laitteelle.
+Suomenkielinen yhden pelaajan Mahjong. Kolme lautaa, vaalea ja tumma teema, ajastin, pelin jatkaminen ja tasokohtaiset ennätykset. Pelitiedot tallentuvat vain omalle laitteelle.
 
-Selaimessa: `npm start` ja http://127.0.0.1:3010. Testaa `npm test` (Node.js 20+).
+## Android 8.0+
 
-Android-beta: Android 8+. Rakenna `android/build-apk.ps1`-skriptillä. Beta-avain pidetään erillään projektista. Ei Google Play -julkaisua.
+[Lataa Mahjong 0.1 -beta (APK)](https://github.com/elissei/mahjong-peli/releases/download/v0.1-android/Mahjong-Android-0.1.apk). Avaa tiedosto puhelimen **Lataukset**-kansiosta ja valitse **Asenna**. Jos Android pyytää lupaa, salli asennus tälle lähteelle ja palaa asennukseen. Sovellus asentuu Sudokun rinnalle omaksi peliksi.
+
+## Selain ja kehitys
+
+Aja `npm start` ja avaa http://127.0.0.1:3010. Testaa `npm test` (Node.js 20+). Android-betan voi rakentaa `android/build-apk.ps1`-skriptillä. Beta-avain pidetään erillään projektista. Ei Google Play -julkaisua.
