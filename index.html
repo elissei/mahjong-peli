@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f0e5">
+<title>Mahjong Solitaire</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<section id="home" aria-labelledby="title">
+ <div class="toolbar"><button id="theme" type="button" aria-pressed="false">Vaihda teema</button></div>
+ <div class="card">
+  <p class="eyebrow">LAATTAPELI · YKSI PELAAJA</p>
+  <h1 id="title">Mahjong</h1>
+  <p class="subtitle">Poista samanlaiset laatat pareittain.</p>
+  <div class="motif" aria-hidden="true"><span>東</span><span>中</span><span>發</span></div>
+  <label for="level">Vaikeustaso</label>
+  <select id="level"><option value="easy">Helppo · 32 laattaa</option><option value="medium">Keskitaso · 60 laattaa</option><option value="hard">Vaikea · 96 laattaa</option></select>
+  <div class="actions"><button id="new" class="primary" type="button">Uusi peli</button><button id="continue" type="button" hidden>Jatka peliä</button></div>
+  <div id="confirm" class="confirm" hidden><p>Korvataanko kesken oleva peli?</p><button id="replace" class="primary" type="button">Aloita uusi</button> <button id="cancel" type="button">Peruuta</button></div>
+  <details><summary>Peliohje</summary><p>Laatta on vapaa, kun sen päällä ei ole toista laattaa ja vähintään toinen sivu, vasen tai oikea, on avoin. Valitse kaksi samanlaista vapaata laattaa. Jos jäät jumiin, peru edellinen pari.</p></details>
+  <p id="records" class="records" aria-live="polite"></p>
+ </div>
+</section>
+<section id="game" aria-label="Mahjong-lauta" hidden>
+ <header class="gamebar"><button id="back" type="button">‹ Aloitus</button><strong id="active"></strong><time id="timer" role="timer" aria-label="Peliaika">00:00</time></header>
+ <div class="board-wrap"><div id="board" class="board" role="group" aria-label="Mahjong-laatat"></div></div>
+ <footer class="gamebar"><span id="remain"></span><button id="undo" type="button">Peru pari</button></footer>
+ <p id="status" role="status" aria-live="polite"></p>
+</section>
+</main><script type="module" src="app.js"></script></body></html>
