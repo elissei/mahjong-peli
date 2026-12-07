@@ -4,7 +4,7 @@ Suomenkielinen yhden pelaajan Mahjong. Viisi vaikeustasoa (32–144 laattaa), va
 
 ## Android 8.0+
 
-[Lataa Mahjong 0.3 -beta (APK)](https://github.com/elissei/mahjong-peli/releases/download/v0.3-android/Mahjong-Android-0.3.apk). Avaa tiedosto puhelimen **Lataukset**-kansiosta ja valitse **Asenna**. Jos Android pyytää lupaa, salli asennus tälle lähteelle ja palaa asennukseen. Aiemman Mahjong-betan voi päivittää poistamatta peliä. Voit myös [pelata selaimessa](https://elisseihilakivi.com/mahjong/).
+[Lataa Mahjong 0.4 -beta (APK)](https://github.com/elissei/mahjong-peli/releases/download/v0.4-android/Mahjong-Android-0.4.apk). Avaa tiedosto puhelimen **Lataukset**-kansiosta ja valitse **Asenna**. Jos Android pyytää lupaa, salli asennus tälle lähteelle ja palaa asennukseen. Aiemman Mahjong-betan voi päivittää poistamatta peliä. Voit myös [pelata selaimessa](https://elisseihilakivi.com/mahjong/).
 
 ## Selain ja kehitys
 
