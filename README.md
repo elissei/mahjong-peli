@@ -1,6 +1,6 @@
 # Mahjong Solitaire
 
-Suomenkielinen yhden pelaajan Mahjong. Kolme lautaa, vaalea ja tumma teema, ajastin, pelin jatkaminen ja tasokohtaiset ennätykset. Pelitiedot tallentuvat vain omalle laitteelle.
+Suomenkielinen yhden pelaajan Mahjong. Viisi vaikeustasoa (32–144 laattaa), vaalea ja tumma teema, ajastin, pelin jatkaminen ja tasokohtaiset ennätykset. Pelitiedot tallentuvat vain omalle laitteelle.
 
 ## Android 8.0+
 

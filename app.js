@@ -1,6 +1,12 @@
 import {LEVELS,deal,restore,isFree,canPair,hasPair} from './game.js';
 const $=id=>document.getElementById(id);
 const home=$('home'),game=$('game'),board=$('board'),level=$('level'),theme=$('theme'),status=$('status');
+for (const [id, info] of Object.entries(LEVELS)) {
+ const option=document.createElement('option');
+ option.value=id;
+ option.textContent=info.name+' · '+info.layers.reduce((n,[w,h])=>n+w*h,0)+' laattaa';
+ level.append(option);
+}
 const saveKey='mahjong-fi-v1',themeKey='mahjong-theme',system=matchMedia('(prefers-color-scheme: dark)');
 function get(key){try{return localStorage.getItem(key)}catch{return null}}
 function put(key,value){try{localStorage.setItem(key,value)}catch{}}
@@ -81,14 +87,16 @@ function openGame(){
  $('active').textContent=LEVELS[current.level].name;
  board.replaceChildren();pieces.clear();
  const [cols,rows]=LEVELS[current.level].layers[0];
- const w=cols*46+20,h=rows*58+20;
+ const depth=LEVELS[current.level].layers.length-1;
+ const px=3, py=4+depth*2.7;
+ const w=cols*46+6+depth*2.3,h=rows*55+py+2;
  board.style.setProperty('--ratio',w+' / '+h);
- board.style.setProperty('--natural-width',w*1.35+'px');
+ board.style.setProperty('--natural-width',w*1.47+'px');
  for(const t of current.tiles){
   const button=document.createElement('button');button.type='button';button.className='tile';
-  button.style.left=(9+t.x*46+t.z*2.7)/w*100+'%';
-  button.style.top=(10+t.y*58-t.z*2.8)/h*100+'%';
-  button.style.width=44/w*100+'%';button.style.height=55/h*100+'%';button.style.zIndex=String(1+t.z);
+  button.style.left=(px+t.x*46+t.z*2.3)/w*100+'%';
+  button.style.top=(py+t.y*55-t.z*2.7)/h*100+'%';
+  button.style.width=45/w*100+'%';button.style.height=54/h*100+'%';button.style.zIndex=String(1+t.z);
   const design=icon(t.face);button.innerHTML=design.svg;
   button.setAttribute('aria-label',design.label);
   button.onclick=()=>pick(t.id);pieces.set(t.id,button);board.append(button);

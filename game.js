@@ -2,6 +2,8 @@ export const LEVELS = {
  easy:{name:'Helppo',layers:[[6,4],[4,2]]},
  medium:{name:'Keskitaso',layers:[[8,5],[6,3],[2,1]]},
  hard:{name:'Vaikea',layers:[[8,7],[6,5],[4,2],[2,1]]},
+ extra:{name:'Extra vaikea',layers:[[8,8],[6,6],[4,4],[2,2]]},
+ extreme:{name:'Älyttömän vaikea',layers:[[8,9],[6,7],[4,5],[2,4],[2,1]]},
 };
 export const FACES = [...['d','b','m'].flatMap(s=>Array.from({length:9},(_,i)=>s+(i+1))), 'east','south','west','north','red','green','white'];
 export function layout(level) {
