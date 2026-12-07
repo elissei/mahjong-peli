@@ -12,6 +12,8 @@
   <div class="motif" aria-hidden="true"><span>東</span><span>中</span><span>發</span></div>
   <label for="level">Vaikeustaso</label>
   <select id="level"></select>
+  <label for="tile-set" class="tile-set-label">Laattatyyli</label>
+  <select id="tile-set"></select>
   <div class="actions"><button id="new" class="primary" type="button">Uusi peli</button><button id="continue" type="button" hidden>Jatka peliä</button></div>
   <div id="confirm" class="confirm" hidden><p>Korvataanko kesken oleva peli?</p><button id="replace" class="primary" type="button">Aloita uusi</button> <button id="cancel" type="button">Peruuta</button></div>
   <details><summary>Peliohje</summary><p>Laatta on vapaa, kun sen päällä ei ole toista laattaa ja vähintään toinen sivu, vasen tai oikea, on avoin. Valitse kaksi samanlaista vapaata laattaa. Jos jäät jumiin, peru edellinen pari.</p></details>
@@ -22,7 +24,7 @@
  <header class="gamebar"><button id="back" type="button">‹ Aloitus</button><strong id="active"></strong><time id="timer" role="timer" aria-label="Peliaika">00:00</time></header>
  <div class="play-space">
   <div class="board-wrap"><div id="board" class="board" role="group" aria-label="Mahjong-laatat"></div></div>
-  <footer class="gamebar"><span id="remain"></span><button id="undo" type="button">Peru pari</button></footer>
+  <footer class="gamebar"><span id="remain"></span><select id="game-tile-set" aria-label="Laattatyyli"></select><button id="undo" type="button">Peru pari</button></footer>
   <p id="status" role="status" aria-live="polite"></p>
  </div>
 </section>

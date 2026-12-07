@@ -8,7 +8,7 @@ test('pair, undo, resume, wins, theme and return',async()=>{
   setAttribute(k,v){this.attrs.set(k,v)} getAttribute(k){return this.attrs.get(k)} addEventListener(k,v){this.events.set(k,v)}
  }
  const {tiles,solution}=deal('easy',()=>.4);
- const els=new Map('home game title board level theme status timer continue records new confirm back undo remain active replace cancel'.split(' ').map(k=>[k,new Node()]));
+ const els=new Map('home game title board level theme status timer continue records new confirm back undo remain active replace cancel tile-set game-tile-set'.split(' ').map(k=>[k,new Node()]));
  const elsGet=k=>els.get(k),saved=new Map(), html=new Node();
  saved.set('mahjong-fi-v1',JSON.stringify({game:{level:'easy',faces:tiles.map(t=>t.face),moves:[],ms:7000}}));
  let time=0, finish=null;const events=new Map();
@@ -26,7 +26,14 @@ test('pair, undo, resume, wins, theme and return',async()=>{
  assert.equal(saved.get('mahjong-theme'),'dark');
  elsGet('continue').onclick();assert.equal(elsGet('home').hidden,true);
  const pair=([a,b])=>{elsGet('board').children[a].onclick();elsGet('board').children[b].onclick()};
- pair(solution[0]);assert.equal(elsGet('remain').textContent,'Laattoja 30');
+ const button=elsGet('board').children[solution[0][0]];
+ const classic=button.innerHTML;button.onclick();
+ const controller=elsGet('game-tile-set');controller.value='shapes';controller.events.get('change')();
+ assert.notEqual(button.innerHTML,classic);assert.equal(button.getAttribute('aria-pressed'),'true');
+ assert.equal(elsGet('tile-set').value,'shapes');assert.equal(saved.get('mahjong-tiles'),'shapes');
+ const shapes=button.innerHTML;controller.value='letters';controller.events.get('change')();
+ assert.notEqual(button.innerHTML,shapes);assert.equal(button.getAttribute('aria-pressed'),'true');
+ elsGet('board').children[solution[0][1]].onclick();assert.equal(elsGet('remain').textContent,'Laattoja 30');
  elsGet('undo').onclick();assert.equal(elsGet('remain').textContent,'Laattoja 32');
  pair(solution[0]);time=3000;
  elsGet('back').onclick();assert.equal(JSON.parse(saved.get('mahjong-fi-v1')).game.ms,10000);

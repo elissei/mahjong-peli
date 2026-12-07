@@ -35,3 +35,8 @@ details,.confirm{border-top:1px solid var(--line);padding:.75rem 0}summary{curso
  .play-space{padding-block:8px 0}
  .board{width:min(100%,var(--natural-width),65vh)}
 }
+
+.tile-set-label{margin-top:.65rem}
+#game-tile-set{width:auto;min-width:0;padding-inline:.4rem;font-size:.875rem}
+.play-space>footer{gap:4px}
+.play-space>footer button{white-space:nowrap}

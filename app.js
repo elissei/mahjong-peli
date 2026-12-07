@@ -7,10 +7,29 @@ for (const [id, info] of Object.entries(LEVELS)) {
  option.textContent=info.name+' · '+info.layers.reduce((n,[w,h])=>n+w*h,0)+' laattaa';
  level.append(option);
 }
-const saveKey='mahjong-fi-v1',themeKey='mahjong-theme',system=matchMedia('(prefers-color-scheme: dark)');
+const tileSets={classic:'Klassiset',shapes:'Kuviot',letters:'Kirjaimet'};
+const tileSetControls=[$('tile-set'),$('game-tile-set')];
+const saveKey='mahjong-fi-v1',themeKey='mahjong-theme',tileKey='mahjong-tiles',system=matchMedia('(prefers-color-scheme: dark)');
 function get(key){try{return localStorage.getItem(key)}catch{return null}}
 function put(key,value){try{localStorage.setItem(key,value)}catch{}}
-let choice=get(themeKey);
+let choice=get(themeKey),tileSet=get(tileKey);
+if(!Object.hasOwn(tileSets,tileSet))tileSet='classic';
+for (const control of tileSetControls) {
+ for (const [id,label] of Object.entries(tileSets)) {
+  const option=document.createElement('option');
+  option.value=id;
+  option.textContent=label;
+  control.append(option);
+ }
+ control.value=tileSet;
+ control.addEventListener('change',()=>{
+  if(!Object.hasOwn(tileSets,control.value))return;
+  tileSet=control.value;
+  put(tileKey,tileSet);
+  for(const select of tileSetControls) select.value=tileSet;
+  if(current) for(const [id,p] of pieces) p.innerHTML=icon(current.tiles[id].face).svg;
+ });
+}
 function renderTheme(){
  const dark=choice==='dark'||(choice!=='light'&&system.matches);
  document.documentElement.dataset.theme=dark?'dark':'light';
@@ -63,6 +82,23 @@ const points={
  9:[[9,13],[20,13],[31,13],[9,25],[20,25],[31,25],[9,37],[20,37],[31,37]]
 };
 const honors={east:['東','Itä','#195849','I'],south:['南','Etelä','#195849','E'],west:['西','Länsi','#195849','L'],north:['北','Pohjoinen','#195849','P'],red:['中','Punainen lohikäärme','#a52e38',''],green:['發','Vihreä lohikäärme','#1a684c',''],white:['','Valkoinen lohikäärme','#27397e','']};
+const honorShape={
+ east:'M20 6 35 21 20 36 5 21Z',south:'M7 8h26v26H7Z',west:'M20 6 35 34H5Z',
+ north:'M12 7h16l8 14-8 14H12L4 21Z',red:'M20 6 24 16 35 16 26 23 30 35 20 28 10 35 14 23 5 16 16 16Z',
+ green:'M20 6v30M5 21h30M10 11l20 20m0-20L10 31',white:'M20 6a15 15 0 1 0 0 30 15 15 0 0 0 0-30ZM20 15a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z'
+};
+const honorCode={east:'IT',south:'ET',west:'LÄ',north:'PO',red:'PU',green:'VI',white:'VA'};
+const suitCode={d:'Y',b:'B',m:'M'}, suitInk={d:'#3f5261',b:'#395147',m:'#684d40'};
+function altArt(face,n,s){
+ const ink=n?suitInk[s]:'#45494e';
+ if(tileSet==='letters'){
+  const code=n?suitCode[s]+n:honorCode[face];
+  return '<text x="20" y="33" text-anchor="middle" fill="'+ink+'" font-family="system-ui,sans-serif" font-size="24" font-weight="800">'+code+'</text>';
+ }
+ if(!n)return '<path d="'+honorShape[face]+'" transform="translate(0 4)" fill="none" stroke="'+ink+'" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';
+ const marker={d:'M20 30a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z',b:'M15 31h10v10H15Z',m:'M20 30l7 6-7 6-7-6Z'}[s];
+ return '<text x="20" y="27" text-anchor="middle" fill="'+ink+'" font-family="system-ui,sans-serif" font-size="25" font-weight="800">'+n+'</text><path d="'+marker+'" fill="none" stroke="'+ink+'" stroke-width="2.5"/>';
+}
 function icon(face){
  const n=Number(face[1]),s=face[0];let art='',label='';
  if(s==='d'&&n){
@@ -80,6 +116,7 @@ function icon(face){
     (small?'<text x="20" y="44" text-anchor="middle" fill="'+c+'" font-size="11" font-weight="800">'+small+'</text>':''):
     '<rect x="7" y="9" width="26" height="32" rx="4" fill="none" stroke="'+c+'" stroke-width="2.5"/><path d="M9 17v-6h6 m10 28h6v-6" fill="none" stroke="'+c+'" stroke-width="2"/>';
  }
+ if(tileSet!=='classic')art=altArt(face,n,s);
  return {label,svg:'<svg viewBox="0 0 40 50" aria-hidden="true">'+art+'</svg>'};
 }
 function openGame(){
