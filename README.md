@@ -1,10 +1,10 @@
 # Mahjong Solitaire
 
-Suomenkielinen yhden pelaajan Mahjong. Viisi vaikeustasoa (32–144 laattaa), vaalea ja tumma teema, kolme perinteistä laattamateriaalia, ajastin, pelin jatkaminen ja tasokohtaiset ennätykset. Pelitiedot tallentuvat vain omalle laitteelle.
+Suomenkielinen yhden pelaajan Mahjong. Viisi vaikeustasoa (32–144 laattaa), vaalea ja tumma teema, kolme laattatyyliä (Klassinen, Bambu ja Selluloidi), ajastin, pelin jatkaminen ja tasokohtaiset ennätykset. Pelitiedot tallentuvat vain omalle laitteelle.
 
 ## Android 8.0+
 
-[Lataa Mahjong 0.4 -beta (APK)](https://github.com/elissei/mahjong-peli/releases/download/v0.4-android/Mahjong-Android-0.4.apk). Avaa tiedosto puhelimen **Lataukset**-kansiosta ja valitse **Asenna**. Jos Android pyytää lupaa, salli asennus tälle lähteelle ja palaa asennukseen. Aiemman Mahjong-betan voi päivittää poistamatta peliä. Voit myös [pelata selaimessa](https://elisseihilakivi.com/mahjong/).
+[Lataa Mahjong 0.5 -beta (APK)](https://github.com/elissei/mahjong-peli/releases/download/v0.5-android/Mahjong-Android-0.5.apk). Avaa tiedosto puhelimen **Lataukset**-kansiosta ja valitse **Asenna**. Jos Android pyytää lupaa, salli asennus tälle lähteelle ja palaa asennukseen. Aiemman Mahjong-betan voi päivittää poistamatta peliä. Voit myös [pelata selaimessa](https://elisseihilakivi.com/mahjong/).
 
 ## Selain ja kehitys
 
